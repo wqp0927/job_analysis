@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer 深度对比：千问 Agent vs 字节 TikTok 社交</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #222632;
+    --border: #2d3348;
+    --text: #e4e6f0;
+    --text-secondary: #9498ad;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00cec9;
+    --green-dim: rgba(0, 206, 201, 0.12);
+    --orange: #fdcb6e;
+    --orange-dim: rgba(253, 203, 110, 0.12);
+    --red: #ff7675;
+    --red-dim: rgba(255, 118, 117, 0.10);
+    --blue: #74b9ff;
+    --blue-dim: rgba(116, 185, 255, 0.12);
+    --qianwen: #6c5ce7;
+    --qianwen-bg: rgba(108, 92, 231, 0.10);
+    --tiktok: #00cec9;
+    --tiktok-bg: rgba(0, 206, 201, 0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, rgba(108,92,231,0.12) 0%, transparent 100%);
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent-light), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    position: relative;
+  }
+  section + section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-light);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    margin-bottom: 32px;
+    letter-spacing: -0.3px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    transition: border-color 0.25s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .card p, .card li {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+  }
+  .card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent-light);
+    font-weight: 700;
+  }
+
+  /* ── Two-col comparison ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 680px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .compare-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .compare-card.qianwen::before { background: var(--qianwen); }
+  .compare-card.tiktok::before { background: var(--tiktok); }
+  .compare-card .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .compare-card.qianwen .tag {
+    background: var(--qianwen-bg);
+    color: var(--accent-light);
+  }
+  .compare-card.tiktok .tag {
+    background: var(--tiktok-bg);
+    color: var(--tiktok);
+  }
+  .compare-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .compare-card p, .compare-card li {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+  }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card ul li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+  }
+  .compare-card.qianwen ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-light);
+  }
+  .compare-card.tiktok ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--tiktok);
+  }
+
+  /* ── Scenario blocks ── */
+  .scenario {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .scenario.best { border-left: 3px solid var(--green); }
+  .scenario.worst { border-left: 3px solid var(--red); }
+  .scenario .scenario-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .scenario.best .scenario-label {
+    background: var(--green-dim);
+    color: var(--green);
+  }
+  .scenario.worst .scenario-label {
+    background: var(--red-dim);
+    color: var(--red);
+  }
+  .scenario h4 { font-size: 16px; margin-bottom: 8px; }
+  .scenario p { color: var(--text-secondary); font-size: 14.5px; }
+
+  /* ── Score table ── */
+  .score-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .score-table th, .score-table td {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 14.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-table thead th {
+    background: var(--surface2);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+  }
+  .score-table tbody tr:last-child td { border-bottom: none; }
+  .score-table tbody tr:hover { background: rgba(108,92,231,0.04); }
+  .score-table td:first-child {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .score-table .win {
+    font-weight: 700;
+  }
+  .score-table .win.qw { color: var(--accent-light); }
+  .score-table .win.tt { color: var(--tiktok); }
+  .stars { letter-spacing: 2px; }
+
+  /* ── Challenge section ── */
+  .challenge-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .challenge-box .q-label {
+    display: inline-block;
+    background: var(--orange-dim);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .challenge-box h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .challenge-box p {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+  .challenge-box .verdict {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(108,92,231,0.08);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--accent-light);
+    font-weight: 500;
+  }
+
+  /* ── Verdict ── */
+  .verdict-section {
+    text-align: center;
+    padding: 80px 24px;
+    background: linear-gradient(180deg, transparent 0%, rgba(108,92,231,0.08) 100%);
+  }
+  .verdict-badge {
+    display: inline-block;
+    background: var(--qianwen-bg);
+    border: 1px solid rgba(108,92,231,0.3);
+    color: var(--accent-light);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 24px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .verdict-section h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+  }
+  .verdict-section .highlight {
+    color: var(--accent-light);
+  }
+  .verdict-section p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+  .verdict-section .key-line {
+    font-size: 18px;
+    color: var(--text);
+    font-weight: 600;
+    margin: 32px auto 12px;
+    max-width: 700px;
+    padding: 20px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .conditions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 640px;
+    margin: 32px auto 0;
+  }
+  @media (max-width: 560px) {
+    .conditions { grid-template-columns: 1fr; }
+  }
+  .condition-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    text-align: left;
+  }
+  .condition-item .check {
+    color: var(--green);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .condition-item span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Decision matrix ── */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .decision-row {
+    display: contents;
+  }
+  .decision-row > div {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+  }
+  .decision-row:last-child > div { border-bottom: none; }
+  .decision-row .goal { color: var(--text-secondary); }
+  .decision-row .pick {
+    font-weight: 600;
+    justify-content: center;
+    min-width: 160px;
+  }
+  .decision-row .pick.qw {
+    color: var(--accent-light);
+    background: var(--qianwen-bg);
+  }
+  .decision-row .pick.tt {
+    color: var(--tiktok);
+    background: var(--tiktok-bg);
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-light);
+    background: var(--bg);
+  }
+  .timeline-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--accent-light);
+  }
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Risks ── */
+  .risk-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .risk-card .risk-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .risk-card .risk-tag.high {
+    background: var(--red-dim);
+    color: var(--red);
+  }
+  .risk-card .risk-tag.medium {
+    background: var(--orange-dim);
+    color: var(--orange);
+  }
+  .risk-card h4 { font-size: 15px; margin-bottom: 6px; }
+  .risk-card p { font-size: 14px; color: var(--text-secondary); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--accent-light); }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .hero { padding: 56px 20px 40px; }
+    section { padding: 48px 0; }
+    .card, .compare-card, .scenario, .challenge-box { padding: 20px; }
+    .score-table th, .score-table td { padding: 10px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <div class="badge">📊 Offer 决策分析 · 2026.04</div>
+  <h1>千问 Agent vs 字节 TikTok 社交</h1>
+  <p>基于候选人画像、岗位深度信息、行业趋势与长期目标函数的系统性对比</p>
+</div>
+
+<div class="container">
+
+<!-- ════════════════ 1. 岗位本质 ════════════════ -->
+<section>
+  <div class="section-label">01 — 岗位本质</div>
+  <h2 class="section-title">两个岗位到底在做什么</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card qianwen">
+      <div class="tag">千问 Agent · P6</div>
+      <h3>争夺下一代 AI 生活助手入口</h3>
+      <p style="margin-bottom:12px;">定位是"AI帮你办事"——不是聊天，而是理解用户意图、调用服务、完成任务的全闭环。</p>
+      <ul>
+        <li>核心命题：如何基于用户目的设计产品</li>
+        <li>AI 角色：AI 就是产品本身</li>
+        <li>生态优势：阿里全货盘 + 生活服务供给</li>
+        <li>更偏向：<strong>新价值创造</strong></li>
+      </ul>
+    </div>
+    <div class="compare-card tiktok">
+      <div class="tag">TikTok 社交 · 2-2</div>
+      <h3>在全球最大短视频平台上做社交+AI</h3>
+      <p style="margin-bottom:12px;">核心是驱动私信增长和社交关系深化，同时探索AI×社交的新互动形态。</p>
+      <ul>
+        <li>核心命题：让用户从"看内容"到"聊起来"</li>
+        <li>AI 角色：增长手段 + 新互动形式探索</li>
+        <li>平台优势：10亿+ 全球用户 + 成熟数据体系</li>
+        <li>更偏向：<strong>增长驱动 + 创新探索</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ 2. 入职模拟 ════════════════ -->
+<section>
+  <div class="section-label">02 — 入职模拟</div>
+  <h2 class="section-title">入职后你会做什么</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card qianwen">
+      <div class="tag">千问 Agent</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>前 3 个月</h4>
+          <p>了解千问产品架构和生态接入流程。接手1-2个"办事"场景的产品设计（生活服务、消费决策等垂类）。理解"意图→任务→执行→闭环"的核心链路。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>3 – 12 个月</h4>
+          <p>负责"AI办事"场景的产品定义和交互设计。围绕用户意图理解、任务拆解、工具调用、结果评测做完整方案。参与Agent工作流和评测体系建设。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>日常节奏</h4>
+          <p>产品方案设计 + 跨BU协调 + 评测与效果优化。偏"策略+设计"导向，实验周期相对较长。</p>
+        </div>
+      </div>
+    </div>
+    <div class="compare-card tiktok">
+      <div class="tag">TikTok 社交</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>前 3 个月</h4>
+          <p>熟悉TikTok与抖音的社交生态差异、全球用户画像。接手1-2个私信增长feature（push策略、inbox页、分享机制）。参与AI社交探索的脑暴。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>3 – 12 个月</h4>
+          <p>主导某个私信增长子方向的A/B测试和迭代闭环。推进AI×社交探索项目（AI bot for创作者、AI共创互动）。跨时区和全球团队协作。</p>
+        </div>
+        <div class="timeline-item">
+          <h4>日常节奏</h4>
+          <p>数据看板 + 实验分析 + 快速迭代。偏"数据+实验"导向，需要英语工作语言，节奏快、强度高。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ 3. 最好与最坏 ════════════════ -->
+<section>
+  <div class="section-label">03 — 情景推演</div>
+  <h2 class="section-title">最好与最坏的情况</h2>
+
+  <h3 style="color:var(--accent-light);font-size:15px;margin-bottom:16px;">千问 Agent</h3>
+  <div class="scenario best">
+    <div class="scenario-label">🟢 最好情况</div>
+    <h4>成为"AI Agent办事"品类的定义者</h4>
+    <p>千问成为中国版AI超级助手，你负责的场景成为核心增长点。你积累了"意图理解→任务拆解→工具调用→结果闭环→评测优化"的完整方法论，成为市场上最稀缺的AI-native产品人。3年后可独立做垂类Agent产品创业，因为你见过最完整的Agent落地链路。</p>
+  </div>
+  <div class="scenario worst">
+    <div class="scenario-label">🔴 最坏情况</div>
+    <h4>沦为大厂生态接入协调员</h4>
+    <p>千问"生活助手"定位找不到PMF，用户增长靠补贴和导流。日常工作变成接入服务→打磨对话→等排期→效果一般→换场景的循环。3年后简历写着"千问Agent PM"，但实际积累的是跨BU协调经验。</p>
+  </div>
+
+  <h3 style="color:var(--tiktok);font-size:15px;margin:28px 0 16px;">TikTok 社交</h3>
+  <div class="scenario best">
+    <div class="scenario-label">🟢 最好情况</div>
+    <h4>AI社交方向跑出来，成为全球稀缺人才</h4>
+    <p>你主导的AI互动feature成为TikTok社交的核心增长引擎。积累了全球级消费产品sense + 增长方法论 + AI×社交前沿经验。2-3年后成为"AI+社交"细分赛道最有话语权的产品人之一，全球化视野让你在出海方向有独特竞争力。</p>
+  </div>
+  <div class="scenario worst">
+    <div class="scenario-label">🔴 最坏情况</div>
+    <h4>AI探索被砍，变成私信增长螺丝钉</h4>
+    <p>AI社交方向没跑出数据、被砍掉，回退到做传统私信增长（push策略、分享按钮位置优化）。高压环境下每天追数据跑实验，2年后title是增长PM而非AI PM。如果TikTok遭遇海外监管冲击，业务线可能受非产品因素影响。</p>
+  </div>
+</section>
+
+<!-- ════════════════ 4. 关键质疑与翻转 ════════════════ -->
+<section>
+  <div class="section-label">04 — 关键质疑</div>
+  <h2 class="section-title">两个改变判断的核心论点</h2>
+
+  <div class="challenge-box">
+    <div class="q-label">质疑 1</div>
+    <h4>"即使千问不是赢家，Agent办事的know-how也可以带走"</h4>
+    <p>千问赢不赢 → 影响的是简历叙事光环。能不能积累"AI Agent帮用户办事"的产品方法论 → 取决于你日常在解决什么问题。</p>
+    <p>如果你在做"意图理解→任务拆解→工具调用→结果闭环→评测优化"这条链路的产品设计，这套know-how本身就是2026-2030年最核心的产品能力之一。市场上真正从0设计过"AI帮用户办事"完整链路的PM，不超过几十个人。</p>
+    <div class="verdict">✅ 质疑成立：千问的价值不应绑定在"千问能不能赢"上，而应绑定在"你是否在做Agent办事的核心产品设计"上。</div>
+  </div>
+
+  <div class="challenge-box">
+    <div class="q-label">质疑 2</div>
+    <h4>"这个岗位不是纯对接，而是设计AI办事的产品策划"</h4>
+    <p>二面leader原话："不是为了把飞猪/闪购接进来"，"最难的点是如何基于用户目的去设计产品"，"需求本身的设计更多是对未来生活的想象力"。</p>
+    <p>至少leader层面的定位，是让你做"AI办事"这件事本身的产品定义，而非接入PM。一面中"对接二方生态"可能只是团队的一部分工作，二面讲的才是核心命题。</p>
+    <div class="verdict">✅ 质疑成立：但需注意P6在大组织里的实际scope，"顶层产品定义"vs"具体场景方案执行"的比例需自行判断。</div>
+  </div>
+</section>
+
+<!-- ════════════════ 5. 核心论点翻转 ════════════════ -->
+<section>
+  <div class="section-label">05 — 判断翻转</div>
+  <h2 class="section-title">为什么千问反超 TikTok</h2>
+
+  <div class="card">
+    <h3>🔑 关键洞察：你积累的能力的"时代对齐度"不同</h3>
+    <ul style="margin-top:12px;">
+      <li><strong>TikTok 给你的AI经历</strong>是"在传统产品上 + AI"——AI是增长工具箱里的一个武器</li>
+      <li><strong>千问给你的</strong>是"AI 就是产品本身"——你在定义一个全新品类的核心交互</li>
+    </ul>
+    <p style="margin-top:16px;">如果你相信未来5年的产品主战场是 Agent / LUI / 意图驱动，那千问做的事情是<strong>在主战场的核心位置</strong>，TikTok的AI探索是<strong>在侧翼做尝试</strong>。</p>
+  </div>
+
+  <div class="card">
+    <h3>📐 类比：2010年的选择</h3>
+    <p>一个offer是在诺基亚做智能手机的某个创新feature，另一个是在iPhone团队做核心交互设计——即使诺基亚当时用户量是iPhone的10倍，但方向决定了积累的价值。</p>
+  </div>
+
+  <div class="card">
+    <h3>💡 TikTok 增长能力的"保质期"问题</h3>
+    <ul style="margin-top:12px;">
+      <li><strong>增长方法论</strong>（A/B测试、push策略、分享机制）→ 有价值，但这是2015-2025年的核心PM技能，不是2026-2030的</li>
+      <li><strong>全球化sense</strong> → 确实稀缺，但只有走出海方向时才有高复利</li>
+      <li><strong>AI×社交</strong> → 最吸引人的部分，但面试信息很清楚：核心KPI是私信增长，AI是"鼓励探索"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════ 6. 评分表 ════════════════ -->
+<section>
+  <div class="section-label">06 — 修正评分</div>
+  <h2 class="section-title">七维度对比（质疑后修正版）</h2>
+
+  <table class="score-table">
+    <thead>
+      <tr>
+        <th>评估维度</th>
+        <th>千问 Agent</th>
+        <th>TikTok 社交</th>
+        <th>更优</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>能力稀缺性</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐</td>
+        <td class="win qw">千问 ✓</td>
+      </tr>
+      <tr>
+        <td>趋势对齐度</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐</td>
+        <td class="win qw">千问 ✓</td>
+      </tr>
+      <tr>
+        <td>可迁移性</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td style="color:var(--text-secondary);">打平</td>
+      </tr>
+      <tr>
+        <td>全球化视野</td>
+        <td class="stars">⭐⭐</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td class="win tt">TikTok ✓</td>
+      </tr>
+      <tr>
+        <td>数据闭环与验证</td>
+        <td class="stars">⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td class="win tt">TikTok ✓</td>
+      </tr>
+      <tr>
+        <td>离独立做事有多近</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐</td>
+        <td class="win qw">千问 ✓</td>
+      </tr>
+      <tr>
+        <td>最坏情况的底线叙事</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td class="stars">⭐⭐⭐</td>
+        <td class="win qw">千问 ✓</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:var(--text-secondary);font-size:13px;text-align:center;">综合 7 个维度：千问 4 胜 · TikTok 2 胜 · 1 平</p>
+</section>
+
+<!-- ════════════════ 7. 风险清单 ════════════════ -->
+<section>
+  <div class="section-label">07 — 风险清单</div>
+  <h2 class="section-title">两个岗位的尖锐风险</h2>
+
+  <div class="compare-grid">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <h3 style="color:var(--accent-light);font-size:14px;">千问 Agent 的风险</h3>
+      <div class="risk-card">
+        <div class="risk-tag medium">MEDIUM</div>
+        <h4>P6 的实际 scope 受限</h4>
+        <p>阿里P6在大组织里话语权有限，很多决策你参与但做不了主。"顶层产品定义"的美好愿景和P6的实际执行层之间可能有gap。</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag medium">MEDIUM</div>
+        <h4>千问可能赢不了这场战争</h4>
+        <p>AI助手赛道极度内卷（豆包、Kimi、文心等），千问不一定能跑出来。但如质疑1所述，只要你在做核心产品设计，know-how可以迁移。</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag medium">MEDIUM</div>
+        <h4>跨BU协调消耗</h4>
+        <p>阿里生态协同的政治成本真实存在，可能消耗你大量时间精力在内部对齐而非产品创造上。</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <h3 style="color:var(--tiktok);font-size:14px;">TikTok 社交的风险</h3>
+      <div class="risk-card">
+        <div class="risk-tag high">HIGH</div>
+        <h4>AI 只是配菜，核心是增长KPI</h4>
+        <p>团队核心KPI是私信增长，AI社交是"鼓励探索"。你很可能80%时间做传统增长，20%做AI。如果AI探索不出数据，这部分会被边缘化。</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag high">HIGH</div>
+        <h4>地缘政治风险</h4>
+        <p>TikTok在多个市场面临监管不确定性，业务可能受非产品因素冲击，这是悬在头上的剑。</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-tag medium">MEDIUM</div>
+        <h4>"创意团队"方向不稳定</h4>
+        <p>面试官强调"有没有想法"、"创意团队"。好处是自由，坏处是方向可能随leader喜好变化，缺乏硬性产品路线图。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ 8. 宏观趋势 ════════════════ -->
+<section>
+  <div class="section-label">08 — 宏观趋势</div>
+  <h2 class="section-title">经济与行业发展背景（2026-2028）</h2>
+
+  <div class="card">
+    <h3>🤖 AI 行业</h3>
+    <p>大模型进入应用爆发期，但真正跑出来的消费级AI产品仍然稀少。Agent能否成为主流交互方式正在验证中——这正是为什么"亲手做过Agent产品设计"的经历会极其稀缺。</p>
+  </div>
+  <div class="card">
+    <h3>📱 短视频 / 社交</h3>
+    <p>TikTok仍是全球增长最快的平台之一，但增速放缓，竞争转向深度——社交化、商业化、本地生活。社交是TikTok必须啃的硬骨头，但这个方向的AI属性有限。</p>
+  </div>
+  <div class="card">
+    <h3>🌏 就业市场</h3>
+    <p>AI PM赛道越来越卷，"做过AI产品"已经不稀缺，稀缺的是"做出过有结果的AI-native产品"。增长PM的供给更是充分到溢出。选择哪种能力积累，决定了3年后你在市场上的稀缺度。</p>
+  </div>
+  <div class="card">
+    <h3>⏳ 时间轴判断</h3>
+    <ul style="margin-top:8px;">
+      <li><strong>短期（1-2年）</strong>：千问更顺叙事，AI Agent是最热概念</li>
+      <li><strong>中期（2-3年）</strong>：如果只看数据验证，TikTok更扎实；但如果Agent赛道起来了，千问的经历含金量会指数级上升</li>
+      <li><strong>长期（3-5年）</strong>：取决于LUI/Agent范式是否成为主流——如果是，千问的复利远超TikTok</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════ 9. 决策矩阵 ════════════════ -->
+<section>
+  <div class="section-label">09 — 决策矩阵</div>
+  <h2 class="section-title">如果你的核心目标是…</h2>
+
+  <div class="decision-grid">
+    <div class="decision-row">
+      <div class="goal">成为 AI-native 产品 builder / 做 Agent 创业</div>
+      <div class="pick qw">千问 Agent ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">做全球化消费产品 / 未来出海</div>
+      <div class="pick tt">TikTok ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">3年后简历最硬、选择面最广</div>
+      <div class="pick qw">千问 Agent ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">积累"离开平台还能用"的 know-how</div>
+      <div class="pick qw">千问 Agent ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">最成熟的数据驱动训练</div>
+      <div class="pick tt">TikTok ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">押注 LUI / Agent 替代 GUI 的趋势</div>
+      <div class="pick qw">千问 Agent ✓</div>
+    </div>
+    <div class="decision-row">
+      <div class="goal">最在意短期薪资包</div>
+      <div class="pick" style="color:var(--text-secondary);background:var(--surface2);">需对比 TC</div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ════════════════ VERDICT ════════════════ -->
+<div class="verdict-section">
+  <div class="verdict-badge">🎯 最终判断</div>
+  <h2>修正后结论：更推荐 <span class="highlight">千问 Agent</span></h2>
+  <p>你押注的不是千问这家公司，而是<strong>"AI Agent 帮人办事"</strong>这个品类。只要这个品类起来了，你作为最早一批在第一线定义产品的人，无论千问赢不赢，你的 know-how 都是市场上最稀缺的。</p>
+  <p>TikTok 社交是一个好 offer，但它给你的核心积累是"增长+全球化"，AI 只是锦上添花。如果你的目标函数是成为最强的 AI-native 产品 builder，千问让你站在更对的位置上。</p>
+
+  <div class="key-line">
+    "<span class="highlight">在传统产品上+AI</span>" vs "<span class="highlight">AI 就是产品本身</span>"<br>
+    <span style="font-size:15px;font-weight:400;color:var(--text-secondary);">这是两个 offer 的本质区别，也是做出选择的核心依据。</span>
+  </div>
+
+  <div class="conditions">
+    <div class="condition-item">
+      <span class="check">✓</span>
+      <span>前提一：你相信 LUI / Agent 办事会成为未来 3-5 年的主流产品范式之一</span>
+    </div>
+    <div class="condition-item">
+      <span class="check">✓</span>
+      <span>前提二：这个岗位确实在做"AI 办事的产品定义和设计"，而非纯资源对接</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Offer 对比分析 · 生成于 2026年4月 · 基于候选人画像 &amp; 岗位深度信息 · <span>仅供决策参考</span>
+</footer>
+
+</body>
+</html>
